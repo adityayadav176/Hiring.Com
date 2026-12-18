@@ -43,7 +43,7 @@ function ADashboard() {
                 />
 
                 {/* Main Content */}
-                <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain pb-16 lg:pb-0">
+                <main className="min-h-full md:min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain pb-16 lg:pb-0">
 
                     {adminActivePage === "admin/dashboard" && (
                         <AdminDashboardS />

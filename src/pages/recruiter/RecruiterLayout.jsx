@@ -48,7 +48,7 @@ export default function RecruiterLayout() {
         />
 
         {/* Page Content */}
-       <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain pb-20 lg:pb-0">
+       <main className="min-h-full md:min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain pb-20 lg:pb-0">
           {recruiterActivePage === "recruiter/dashboard" && <RecruiterDashboard />}
           {recruiterActivePage === "recruiter/jobs" && <RecruiterJobs />}
           {recruiterActivePage === "recruiter/application" && <RecruiterApplication />}
