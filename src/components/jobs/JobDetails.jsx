@@ -15,6 +15,7 @@ import {
 import { useEffect, useState } from "react";
 import { useJob, useResume } from "../../hooks/Hook";
 import ApplyJob from "../applications/ApplyJob";
+import {toast} from "react-hot-toast"
 
 function JobDetails({ job }) {
   const {
@@ -142,7 +143,7 @@ function JobDetails({ job }) {
 
   const handleApplySuccess = () => {
     setShowApplyModal(false);
-    console.log("Application submitted successfully");
+    toast.success("Application submitted successfully");
   };
 
   if (!job) return null;
@@ -150,12 +151,12 @@ function JobDetails({ job }) {
   return (
     <>
       <div
-        className="fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-[2px]"
+        className="fixed min-h-full inset-0 z-40 bg-slate-950/30 backdrop-blur-[2px]"
         onClick={handleCloseDetails}
       />
 
       <aside
-        className="fixed right-0 top-0 z-50 flex h-dvh w-[650px] max-w-[92vw] flex-col overflow-hidden bg-white shadow-2xl"
+        className="fixed right-0 top-0 z-50 flex h-dvh w-[650px] flex-col overflow-hidden bg-white shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-label="Job details"

@@ -1,9 +1,8 @@
 import { useLocation } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes.jsx"
+import { Toaster } from "react-hot-toast";
 function App() {
-  const location = useLocation();
-  console.log("Current URL:", window.location.href);
-  console.log("APP CURRENT PATH:", location.pathname);
+  <Toaster position="top-right"/>
   return <AppRoutes/>;
 }
 

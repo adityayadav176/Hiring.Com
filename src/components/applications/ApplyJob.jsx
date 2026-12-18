@@ -1,6 +1,7 @@
-import { AlertCircle, ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CalendarDays, Check, CheckCircle2, Circle, CircleDollarSign, Clock3, ExternalLink, FileText, LoaderCircle, MapPin, MessageSquareText, Send, ShieldCheck, Sparkles, Upload, X } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CalendarDays, Check, CheckCircle2, Circle, CircleDollarSign, Clock3, ExternalLink, FileText, LoaderCircle, MapPin, MessageSquareText, Send, ShieldCheck, Sparkles, TagPlus, Upload, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import {useApplication} from "../../hooks/Hook"
+import toast from 'react-hot-toast';
 
 function ApplyJob({job, resumes, onClose, onSuccess}) {
   const [step, setStep] = useState(1);
@@ -51,8 +52,10 @@ function ApplyJob({job, resumes, onClose, onSuccess}) {
   const selectedResume = activeResumes.find((resume) => String(resume._id) === selectedResumeId);
   const company = job?.companyId && typeof job?.companyId === "object" ? job.companyId : job?.company && typeof job?.company === "object" ? job?.company : [];
   const companyName = company?.name ? company.name : "Hiring company";
-  const companyLogo = company?.logo || "";
+  const companyLogo = company?.logo.url || "";
   const jobTitle = job?.title || "Job Opportunity";
+
+  console.log(job);
 
   const location = (() => {
     const value = job?.location ?? null
@@ -198,12 +201,12 @@ function ApplyJob({job, resumes, onClose, onSuccess}) {
     setError("");
 
     if (!job?._id) {
-      setError("Job information is missing. Please try again.");
+      toast.error("Job information is missing. Please try again.");
       return;
     }
 
     if (!selectedResume || !selectedResumeId) {
-      setError("Please select an available resume.");
+      toast.error("Please select an available resume.");
       setStep(1);
       return;
     }
@@ -219,11 +222,13 @@ function ApplyJob({job, resumes, onClose, onSuccess}) {
 
       setSuccess(true);
       onSuccess?.(application);
+      toast.success(`Your Applications Success For Job : ${job.title}`)
     } catch (error) {
       setError(
         error?.message ||
           "Something went wrong. Please try again later."
       );
+      toast.error("sadfsd")
     } finally {
       setLoading(false);
     }
@@ -296,10 +301,6 @@ function ApplyJob({job, resumes, onClose, onSuccess}) {
           ) : (
             <>
               <div className='mb-5'>
-                <button type="button" onClick={onClose} className='mb-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-violet-700'>
-                  <ArrowLeft size={15} />
-                  Back to jobs
-                </button>
 
                 <div className='flex flex-col justify-between gap-3 sm:flex-row sm:items-end'>
                   <div className="min-w-0">

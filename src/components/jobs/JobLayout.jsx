@@ -856,14 +856,17 @@ function JobLayout() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[270px_minmax(0,1fr)] xl:grid-cols-[285px_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 items-start gap-6 lg:h-[calc(100dvh-180px)] lg:grid-cols-[270px_minmax(0,1fr)] lg:items-stretch lg:overflow-hidden xl:grid-cols-[285px_minmax(0,1fr)]">
 
             {/* Filter sidebar */}
             <aside
-              className={`${
-                filtersOpen ? "block" : "hidden"
-              } rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:sticky lg:top-5 lg:block`}
-            >
+  className={`${
+    filtersOpen ? "block" : "hidden"
+  } rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm
+     lg:sticky lg:top-4 lg:block
+     lg:max-h-[calc(100dvh-2rem)]
+     lg:overflow-y-auto lg:overscroll-contain`}
+>
               <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="rounded-xl bg-violet-50 p-2.5 text-violet-700">
@@ -1074,7 +1077,7 @@ function JobLayout() {
             </aside>
 
             {/* Results */}
-            <div className="min-w-0 space-y-4">
+            <div className="min-w-0 space-y-4 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
               {/* Results toolbar */}
               <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
                 <div>
