@@ -55,8 +55,6 @@ function ApplyJob({job, resumes, onClose, onSuccess}) {
   const companyLogo = company?.logo.url || "";
   const jobTitle = job?.title || "Job Opportunity";
 
-  console.log(job);
-
   const location = (() => {
     const value = job?.location ?? null
 

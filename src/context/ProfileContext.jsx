@@ -55,7 +55,6 @@ const ProfileProvider = ({ children }) => {
             setProfile(data.data);
             await handleGetMyProfile();
 
-            console.log("Profile Created Successfully");
         } catch (error) {
             console.log(error);
             alert(error.message);
@@ -74,7 +73,6 @@ const ProfileProvider = ({ children }) => {
                 throw new Error(data.message || "Fetched Profile Failed");
             }
 
-            console.log("Profile fetched successfully");
 
             setProfile(data.data);
         } catch (error) {
@@ -123,7 +121,6 @@ const ProfileProvider = ({ children }) => {
                 throw new Error(data.message || "Update Profile Failed");
             }
 
-            console.log("Profile Updated Successfully");
 
             setProfile(data.data);
             handleGetMyProfile();
@@ -149,7 +146,6 @@ const ProfileProvider = ({ children }) => {
                 throw new Error(data.message || "ProfileCompletion Failed");
             }
 
-            console.log("ProfileCompletion Fetched Successfully");
             setProfileCompletion(data.data);
         } catch (error) {
             console.log(error);
@@ -169,7 +165,6 @@ const ProfileProvider = ({ children }) => {
                 throw new Error(data.message || "Profile Fetched Failed");
             }
 
-            console.log("Profile Fetched Successfully");
             setSelectedProfile(data.data);
         } catch (error) {
             console.log(error);
@@ -188,8 +183,6 @@ const ProfileProvider = ({ children }) => {
             if (!response.ok) {
                 throw new Error(data.message || "Profile Fetched Failed");
             }
-
-            console.log("Profile Fetched Successfully");
 
             setProfiles(data);
         } catch (error) {

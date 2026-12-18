@@ -142,7 +142,6 @@ function JobDetails({ job }) {
 
   const handleApplySuccess = () => {
     setShowApplyModal(false);
-    console.log("Application submitted successfully");
   };
 
   if (!job) return null;

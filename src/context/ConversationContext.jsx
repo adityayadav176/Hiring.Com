@@ -51,7 +51,6 @@ const ConversationProvider = ({ children }) => {
             : [newConversation, ...prev];
         });
 
-        console.log("Create conversation successfully");
 
         return newConversation;
       } catch (error) {
@@ -85,7 +84,6 @@ const ConversationProvider = ({ children }) => {
 
       setMyConversations(conversations);
 
-      console.log("Conversations fetched:", conversations);
 
       return conversations;
     } catch (error) {
@@ -134,7 +132,6 @@ const ConversationProvider = ({ children }) => {
             : [fetchedConversation, ...prev];
         });
 
-        console.log("Conversation fetched successfully");
 
         return fetchedConversation;
       } catch (error) {
@@ -174,8 +171,6 @@ const ConversationProvider = ({ children }) => {
         setConversation((prev) =>
           prev?._id === conversationId ? null : prev
         );
-
-        console.log("Conversation permanently deleted successfully");
 
         return data.data;
       } catch (error) {
@@ -220,7 +215,6 @@ const ConversationProvider = ({ children }) => {
           prev?._id === conversationId ? null : prev
         );
 
-        console.log("Conversation moved to recycle bin successfully");
 
         return data.data;
       } catch (error) {
@@ -269,8 +263,6 @@ const ConversationProvider = ({ children }) => {
               )
             : [restoredConversation, ...prev];
         });
-
-        console.log("Conversation restored successfully");
 
         return restoredConversation;
       } catch (error) {

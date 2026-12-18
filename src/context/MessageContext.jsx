@@ -34,8 +34,6 @@ const MessageProvider = ({ children }) => {
         setMessages(data?.data?.messages ?? []);
         setMessagesPagination(data?.data?.pagination ?? {});
 
-        console.log("Messages fetched successfully");
-
         return data.data;
       } catch (error) {
         console.error("Failed to fetch messages:", error);
@@ -98,8 +96,6 @@ const MessageProvider = ({ children }) => {
           )
         );
 
-        console.log("Message updated successfully");
-
         return updatedMessage;
       } catch (error) {
         console.error("Failed to update message:", error);
@@ -135,8 +131,6 @@ const MessageProvider = ({ children }) => {
         setMessages((prev) =>
           prev.filter((message) => message._id !== messageId)
         );
-
-        console.log("Message deleted successfully");
 
         return data.data;
       } catch (error) {
@@ -178,8 +172,6 @@ const MessageProvider = ({ children }) => {
           )
         );
 
-        console.log("Message marked as read successfully");
-
         return updatedMessage;
       } catch (error) {
         console.error("Failed to mark message as read:", error);
@@ -219,8 +211,6 @@ const MessageProvider = ({ children }) => {
             message._id === messageId ? updatedMessage : message
           )
         );
-
-        console.log("Message marked as delivered successfully");
 
         return updatedMessage;
       } catch (error) {

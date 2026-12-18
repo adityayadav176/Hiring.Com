@@ -908,7 +908,6 @@ export default function AdminJobs() {
     handleDeleteJob,
   } = useAdmin();
 
-  console.log(rawJobs);
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");

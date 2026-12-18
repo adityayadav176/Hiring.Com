@@ -25,7 +25,6 @@ const NotificationProvider = ({ children }) => {
 
             setNotifications(data.data.notifications);
             setNotificationPagination(data.data.pagination);
-            console.log("Notification Fetched Successfully");
         } catch (error) {
             console.log(error);
             alert(error.message);
@@ -45,7 +44,7 @@ const NotificationProvider = ({ children }) => {
             }
 
             setUnreadNotificationCount(data.data);
-            console.log("NotificationCount Fetched Successfully");
+
         } catch (error) {
             console.log(error);
             alert(error.message);
@@ -84,8 +83,6 @@ const NotificationProvider = ({ children }) => {
             );
 
             setUnreadNotificationCount((prev) => Math.max(prev - 1, 0));
-
-            console.log("Mark Notification As Read Successfully");
         } catch (error) {
             console.log(error);
             alert(error.message);
@@ -131,8 +128,6 @@ const NotificationProvider = ({ children }) => {
                 ...prev,
                 total: Math.max((prev.total || 0) - 1, 0),
             }));
-
-            console.log("Notification Deleted Successfully");
         } catch (error) {
             console.log(error);
             alert(error.message);
@@ -175,7 +170,6 @@ const NotificationProvider = ({ children }) => {
 
             setUnreadNotificationCount(0);
 
-            console.log("All Notifications Marked As Read Successfully");
         } catch (error) {
             console.log(error);
             alert(error.message);
