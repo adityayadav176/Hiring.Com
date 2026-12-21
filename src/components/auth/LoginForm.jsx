@@ -239,7 +239,7 @@ function LoginForm() {
                             to="/sendPasswordResetOpt"
                             className="text-[10px] font-semibold text-violet-600 transition-colors hover:text-violet-800"
                         >
-                            Forgot Password?
+                            Forget Password?
                         </NavLink>
                     </div>
 
