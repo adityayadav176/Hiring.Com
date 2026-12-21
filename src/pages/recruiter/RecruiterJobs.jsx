@@ -567,14 +567,24 @@ function JobFormModal({
   };
 
   const submit = async (event) => {
-    event.preventDefault();
+  event.preventDefault();
+  event.stopPropagation();
 
-    if (saving) return;
+  if (saving) return;
 
-    if (!validate()) return;
+  // Never create a job from Step 1 or Step 2.
+  if (activeSection < sections.length - 1) {
+    setActiveSection((current) =>
+      Math.min(current + 1, sections.length - 1)
+    );
+    return;
+  }
 
-    await onSubmit(buildJobPayload(form));
-  };
+  // Only Step 3 can reach this validation and submission.
+  if (!validate()) return;
+
+  await onSubmit(buildJobPayload(form));
+};
 
   const sectionProgress =
     ((activeSection + 1) / sections.length) * 100;
@@ -1083,16 +1093,23 @@ function JobFormModal({
 
               {activeSection < sections.length - 1 ? (
                 <button
-                  type="button"
-                  onClick={() =>
-                    setActiveSection((current) => current + 1)
-                  }
-                  disabled={saving}
-                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-violet-700 px-4 text-sm font-bold text-white shadow-lg shadow-violet-200 hover:bg-violet-800 disabled:opacity-50 sm:gap-2 sm:px-5"
-                >
-                  Continue
-                  <ChevronRight size={17} />
-                </button>
+  type="button"
+  onClick={(event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (saving) return;
+
+    setActiveSection((current) =>
+      Math.min(current + 1, sections.length - 1)
+    );
+  }}
+  disabled={saving || activeSection >= sections.length - 1}
+  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-violet-700 px-4 text-sm font-bold text-white shadow-lg shadow-violet-200 hover:bg-violet-800 disabled:opacity-50 sm:gap-2 sm:px-5"
+>
+  Continue
+  <ChevronRight size={17} />
+</button>
               ) : (
                 <button
                   type="submit"

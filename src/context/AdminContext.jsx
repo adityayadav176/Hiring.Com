@@ -201,7 +201,6 @@ const getAdmin = useCallback(async () => {
 
       return usersList;
     } catch (error) {
-      console.error("Get Users Error:", error);
       throw error;
     } finally {
       setLoading(false);
@@ -390,7 +389,6 @@ const handleUnblockUser = useCallback(
 
         return result.data;
       } catch (error) {
-        console.error("Delete User Error:", error);
         throw error;
       } finally {
         setLoading(false);
@@ -437,7 +435,6 @@ const handleUnblockUser = useCallback(
 
         return result.data;
       } catch (error) {
-        console.error("Update User Status Error:", error);
         throw error;
       } finally {
         setLoading(false);
@@ -573,7 +570,6 @@ const handleGetCompanyById = useCallback(
       const company = getResponseData(result);
 
       if (!company || typeof company !== "object" || !company._id) {
-        console.error("Unexpected company response:", result);
         throw new Error("Invalid company response from server.");
       }
 
@@ -673,7 +669,6 @@ const handleRestoreCompany = async (companyId) => {
       message: result.message || "Company restored successfully",
     };
   } catch (error) {
-    console.error("Restore company error:", error);
 
     return {
       success: false,
@@ -779,7 +774,6 @@ const handleBlockCompany = useCallback(
 
       return updatedCompany;
     } catch (error) {
-      console.error("Block Company Error:", error);
       throw error;
     } finally {
       setLoading(false);
