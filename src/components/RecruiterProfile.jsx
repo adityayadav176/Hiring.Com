@@ -685,8 +685,6 @@ export default function RecruiterProfile() {
         message: "Your profile changes have been submitted.",
       });
     } catch (error) {
-      console.error("Recruiter profile save error:", error);
-
       setNotice({
         type: "error",
         message: getErrorMessage(
@@ -757,8 +755,6 @@ export default function RecruiterProfile() {
         message: "The image update request has completed.",
       });
     } catch (error) {
-      console.error("Recruiter image upload error:", error);
-
       setNotice({
         type: "error",
         message: getErrorMessage(error, "Image upload failed."),

@@ -333,10 +333,8 @@ const ReportProvider = ({ children }) => {
         response?.report;
 
       if (!report?._id) {
-        console.error(
-          "Unexpected create-report response:",
-          response
-        );
+        alert(
+          "Unexpected create-report");
 
         throw new Error(
           "The server did not return the created report. Check the backend response."

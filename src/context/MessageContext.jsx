@@ -36,7 +36,6 @@ const MessageProvider = ({ children }) => {
 
         return data.data;
       } catch (error) {
-        console.error("Failed to fetch messages:", error);
         alert(error.message);
         throw error;
       }
@@ -98,7 +97,6 @@ const MessageProvider = ({ children }) => {
 
         return updatedMessage;
       } catch (error) {
-        console.error("Failed to update message:", error);
         alert(error.message);
         throw error;
       }
@@ -134,7 +132,6 @@ const MessageProvider = ({ children }) => {
 
         return data.data;
       } catch (error) {
-        console.error("Failed to delete message:", error);
         alert(error.message);
         throw error;
       }
@@ -174,7 +171,6 @@ const MessageProvider = ({ children }) => {
 
         return updatedMessage;
       } catch (error) {
-        console.error("Failed to mark message as read:", error);
         alert(error.message);
         throw error;
       }
@@ -214,7 +210,6 @@ const MessageProvider = ({ children }) => {
 
         return updatedMessage;
       } catch (error) {
-        console.error("Failed to mark message as delivered:", error);
         alert(error.message);
         throw error;
       }

@@ -418,7 +418,6 @@ export function useChatSocket({
     };
 
     const handleMessageError = (payload) => {
-      console.error("Message error:", payload?.message);
       callbacksRef.current.onMessageError?.(payload);
     };
 

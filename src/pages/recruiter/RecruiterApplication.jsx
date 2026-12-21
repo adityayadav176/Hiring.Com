@@ -593,7 +593,7 @@ function ApplicationDrawer({
       rawApplication?.candidate
 
     if (!candidate || typeof candidate !== "object") {
-      console.error("Candidate is missing or not populated.");
+      alert("Candidate is missing or not populated.");
       return;
     }
 

@@ -373,7 +373,6 @@ function JobLayout() {
           !controller.signal.aborted &&
           requestId === requestIdRef.current
         ) {
-          console.error("Failed to fetch jobs:", error);
           setRequestError(
             error?.message || "Something went wrong while loading jobs."
           );

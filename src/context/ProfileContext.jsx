@@ -56,7 +56,6 @@ const ProfileProvider = ({ children }) => {
             await handleGetMyProfile();
 
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -76,7 +75,6 @@ const ProfileProvider = ({ children }) => {
 
             setProfile(data.data);
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -126,7 +124,6 @@ const ProfileProvider = ({ children }) => {
             handleGetMyProfile();
             setUpdateProfileModal(null);
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -148,7 +145,6 @@ const ProfileProvider = ({ children }) => {
 
             setProfileCompletion(data.data);
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -167,7 +163,6 @@ const ProfileProvider = ({ children }) => {
 
             setSelectedProfile(data.data);
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -186,7 +181,6 @@ const ProfileProvider = ({ children }) => {
 
             setProfiles(data);
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };

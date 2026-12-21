@@ -65,7 +65,6 @@ const ResumeProvider = ({ children }) => {
                 message: result.message || "Resume uploaded successfully",
             };
         } catch (error) {
-            console.error("Upload Resume Error:", error);
             setError(error.message);
 
             return {
@@ -108,7 +107,6 @@ const ResumeProvider = ({ children }) => {
 
                 return resumeData;
             } catch (error) {
-                console.error("Get All Resumes Error:", error);
                 setError(error?.message || "Failed to fetch resumes.");
                 throw error;
             } finally {
@@ -141,7 +139,6 @@ const ResumeProvider = ({ children }) => {
 
             return fetchedResume;
         } catch (error) {
-            console.error("Get Resume By ID Error:", error);
             setError(error.message);
             throw error;
         } finally {
@@ -205,7 +202,6 @@ const ResumeProvider = ({ children }) => {
 
             return updatedResume;
         } catch (error) {
-            console.error("Update Resume Details Error:", error);
             setError(error.message);
             throw error;
         } finally {
@@ -259,7 +255,6 @@ const ResumeProvider = ({ children }) => {
 
             return updatedResume;
         } catch (error) {
-            console.error("Update Resume File Error:", error);
             setError(error.message);
             throw error;
         } finally {
@@ -304,7 +299,6 @@ const ResumeProvider = ({ children }) => {
 
             return defaultResume;
         } catch (error) {
-            console.error("Set Default Resume Error:", error);
             setError(error.message);
             throw error;
         } finally {
@@ -345,7 +339,6 @@ const ResumeProvider = ({ children }) => {
 
             return result.data;
         } catch (error) {
-            console.error("Delete Resume Error:", error);
             setError(error.message);
             throw error;
         } finally {
@@ -386,7 +379,6 @@ const ResumeProvider = ({ children }) => {
 
             return restoredResume;
         } catch (error) {
-            console.error("Restore Resume Error:", error);
             setError(error.message);
             throw error;
         } finally {
@@ -422,7 +414,6 @@ const ResumeProvider = ({ children }) => {
 
             return result.data;
         } catch (error) {
-            console.error("Permanently Delete Resume Error:", error);
             setError(error.message);
             throw error;
         } finally {

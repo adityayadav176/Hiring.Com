@@ -148,45 +148,6 @@ const formatDateLabel = (date) => {
   });
 };
 
-// Last-seen formatter
-const formatLastSeen = (date) => {
-  if (!date) return "Offline";
-
-  const parsed = new Date(date);
-
-  if (Number.isNaN(parsed.getTime())) return "Offline";
-
-  const now = new Date();
-  const difference = Math.max(0, now.getTime() - parsed.getTime());
-
-  const minutes = Math.floor(difference / 60000);
-  const hours = Math.floor(difference / 3600000);
-  const days = Math.floor(difference / 86400000);
-
-  if (minutes < 1) return "Last seen just now";
-
-  if (minutes < 60) {
-    return `Last seen ${minutes} minute${minutes === 1 ? "" : "s"} ago`;
-  }
-
-  if (hours < 24) {
-    return `Last seen ${hours} hour${hours === 1 ? "" : "s"} ago`;
-  }
-
-  if (days === 1) return "Last seen yesterday";
-
-  if (days < 7) {
-    return `Last seen ${days} days ago`;
-  }
-
-  return `Last seen ${parsed.toLocaleString([], {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  })}`;
-};
-
 const getLastMessageText = (conversation) => {
   const message = conversation?.lastMessage;
 
@@ -737,7 +698,6 @@ useEffect(() => {
         ]);
       } catch (err) {
         if (!cancelled && activeRequestRef.current === requestId) {
-          console.error("Failed to load active conversation:", err);
           setError(err?.message || "Unable to load this conversation.");
         }
       }
@@ -855,7 +815,6 @@ useEffect(() => {
 
         setLoadedApplications(returned.length ? returned : fallback);
       } catch (err) {
-        console.error("Load applications error:", err);
 
         if (!cancelled) {
           setApplicationsError(
@@ -1113,7 +1072,6 @@ const formatLastSeen = (date) => {
         setSection("Chats");
         setMobileChatOpen(true);
       } catch (err) {
-        console.error("Open application conversation error:", err);
         setApplicationsError(
           err?.message || "Unable to open the conversation."
         );
@@ -1734,7 +1692,7 @@ const formatLastSeen = (date) => {
               <p className="text-sm font-bold text-[#F1F0FA]">{section}</p>
 
               <p className="mt-2 text-xs leading-5 text-[#7C819D]">
-                This section is ready for integration with your Peer.Hiring account.
+                This section is ready for integration with Peer.Hiring, Comming soon.
               </p>
 
               <button
@@ -2281,6 +2239,14 @@ const formatLastSeen = (date) => {
               </p>
 
               <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {onBackToDashboard()}}
+                  className="flex h-11 items-center gap-2 rounded-xl bg-[#7657F6] px-5 text-[13px] font-semibold text-white shadow-lg shadow-[#7657F6]/15 transition hover:-translate-y-0.5 hover:bg-[#6248E8]"
+                >
+                  <ArrowLeft size={16} />
+                  Back To Dashboard
+                </button>
                 <button
                   type="button"
                   onClick={() => {

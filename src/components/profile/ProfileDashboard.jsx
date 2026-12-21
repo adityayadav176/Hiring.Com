@@ -67,7 +67,6 @@ function ProfileDashboard() {
       const result = await handleGetMyProfile();
       if (result || profile) await handleProfileCompletion();
     } catch (error) {
-      console.error("Failed to load profile:", error);
       setNotice(error?.response?.data?.message || "We couldn't refresh your profile. Please try again.");
     } finally {
       setLoading(false);
@@ -155,7 +154,6 @@ function ProfileDashboard() {
       await loadProfile(true);
       setNotice(`${capitalize(type)} added to your profile.`);
     } catch (error) {
-      console.error("Failed to add profile item:", error);
       setNotice(error?.response?.data?.message || "Couldn't save this item. Please try again.");
     } finally { setAddItemLoading(false); }
   };
@@ -188,7 +186,6 @@ function ProfileDashboard() {
       await loadProfile(true);
       setNotice("Image updated successfully.");
     } catch (error) {
-      console.error("Image upload failed:", error);
       setNotice(error?.response?.data?.message || error?.message || "Failed to update image.");
     } finally { setImageUploading(false); }
   };

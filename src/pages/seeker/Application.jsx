@@ -276,8 +276,6 @@ function Applications() {
         }
       } catch (err) {
         if (!mounted) return;
-
-        console.error("Failed to load applications:", err);
         setError(
           err?.message || "Something went wrong. Please try again."
         );

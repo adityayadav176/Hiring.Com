@@ -78,7 +78,7 @@ function DeleteAccountSecurityModal({
             await onSendOtp();
             setOtpSent(true);
         } catch (error) {
-            console.error("Failed to send delete account OTP:", error);
+            alert("Internal Server Error Failed To Send OTP");
         } finally {
             setSendingOtp(false);
         }
@@ -105,7 +105,7 @@ function DeleteAccountSecurityModal({
         try {
             await onConfirm();
         } catch (error) {
-            console.error("Account deletion failed:", error);
+            alert("Internal Server Error");
         } finally {
             setDeleting(false);
         }
@@ -422,7 +422,6 @@ function VerifyAccountModal({
             await onSendOtp();
             setOtpSent(true);
         } catch (error) {
-            console.error("Failed to send verification OTP:", error);
         } finally {
             setSendingOtp(false);
         }
@@ -444,7 +443,7 @@ function VerifyAccountModal({
         try {
             await onVerify();
         } catch (error) {
-            console.error("Account verification failed:", error);
+            alert("Internal Server Error");
         } finally {
             setVerifying(false);
         }
@@ -834,7 +833,7 @@ function Settings() {
             try {
                 await handleGetAllSession();
             } catch (error) {
-                console.error("Failed to fetch sessions:", error);
+                alert("Internal Server Error")
             }
         };
 
@@ -870,8 +869,6 @@ function Settings() {
         try {
             await handleEmailVerificationOtp();
         } catch (error) {
-            console.error("Failed to send verification OTP:", error);
-
             alert(
                 error?.message ||
                     "Failed to send verification OTP."
@@ -900,7 +897,6 @@ function Settings() {
             setAccountVerified(true);
             closeVerifyAccount();
         } catch (error) {
-            console.error("Account verification failed:", error);
 
             alert(
                 error?.message ||
@@ -936,7 +932,6 @@ function Settings() {
 
             closeModal();
         } catch (error) {
-            console.error("Specific session logout failed:", error);
 
             alert(
                 error?.message ||
@@ -953,7 +948,6 @@ function Settings() {
 
             closeModal();
         } catch (error) {
-            console.error("Logout all devices failed:", error);
 
             alert(
                 error?.message ||
@@ -967,7 +961,6 @@ function Settings() {
             await handleLogout();
             closeModal();
         } catch (error) {
-            console.error("Current session logout failed:", error);
 
             alert(
                 error?.message ||
@@ -1000,7 +993,6 @@ function Settings() {
 
             closeModal();
         } catch (error) {
-            console.error("Account deletion failed:", error);
 
             alert(
                 error?.message ||

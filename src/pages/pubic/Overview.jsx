@@ -182,11 +182,9 @@ function Overview() {
       if (typeof task !== "function") return;
 
       try {
-        Promise.resolve(task()).catch((error) => {
-          console.error("Dashboard request failed:", error);
-        });
+        Promise.resolve(task()).catch((error) => {console.log(error)});
       } catch (error) {
-        console.error("Dashboard request failed:", error);
+        alert("Internal Server Error");
       }
     });
   }, []);

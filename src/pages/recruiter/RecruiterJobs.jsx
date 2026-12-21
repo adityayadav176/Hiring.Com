@@ -1648,7 +1648,6 @@ export default function RecruiterJobs() {
         });
       } catch (requestError) {
         if (requestId === requestSequence.current) {
-          console.error("Failed to load recruiter jobs:", requestError);
           setError(
             requestError?.message || "Unable to load jobs. Please try again."
           );
@@ -1735,7 +1734,6 @@ export default function RecruiterJobs() {
       setEditingJob(null);
       await loadJobs({ silent: true });
     } catch (requestError) {
-      console.error("Save job error:", requestError);
       showNotice(requestError?.message || "Unable to save the job.", "error");
     } finally {
       setSaving(false);
@@ -1862,7 +1860,6 @@ export default function RecruiterJobs() {
 
     await loadJobs({ silent: true });
   } catch (requestError) {
-    console.error("Job action failed:", requestError);
 
     showNotice(
       requestError?.message || "Unable to complete this action.",

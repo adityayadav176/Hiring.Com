@@ -26,7 +26,6 @@ const NotificationProvider = ({ children }) => {
             setNotifications(data.data.notifications);
             setNotificationPagination(data.data.pagination);
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -46,7 +45,6 @@ const NotificationProvider = ({ children }) => {
             setUnreadNotificationCount(data.data);
 
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -84,7 +82,6 @@ const NotificationProvider = ({ children }) => {
 
             setUnreadNotificationCount((prev) => Math.max(prev - 1, 0));
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -129,7 +126,6 @@ const NotificationProvider = ({ children }) => {
                 total: Math.max((prev.total || 0) - 1, 0),
             }));
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };
@@ -171,7 +167,6 @@ const NotificationProvider = ({ children }) => {
             setUnreadNotificationCount(0);
 
         } catch (error) {
-            console.log(error);
             alert(error.message);
         }
     };

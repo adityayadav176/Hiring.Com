@@ -39,7 +39,6 @@ const SessionProvider = ({ children }) => {
 
             return sessionData;
         } catch (error) {
-            console.error("Get all sessions error:", error);
 
             setSessions([]);
 
@@ -85,7 +84,6 @@ const SessionProvider = ({ children }) => {
 
                 return data;
             } catch (error) {
-                console.error("Logout specific device error:", error);
 
                 throw error;
             }
@@ -122,7 +120,6 @@ const SessionProvider = ({ children }) => {
 
             return data;
         } catch (error) {
-            console.error("Logout all devices error:", error);
 
             throw error;
         }
